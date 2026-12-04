@@ -1,0 +1,43 @@
+{
+  "name": "aetherpulse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local-first, evidence-grounded customer support agent.",
+  "scripts": {
+    "dev": "concurrently -k \"node server/index.js\" \"vite --host 127.0.0.1\"",
+    "build": "tsc -b && vite build",
+    "build:desktop": "npm run build && electron-builder",
+    "start": "node server/index.js",
+    "electron": "electron .",
+    "setup": "npm install",
+    "test": "node --test server/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "framer-motion": "^12.23.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.0",
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.aetherpulse.agent",
+    "productName": "AetherPulse",
+    "files": ["dist/**/*", "electron/**/*", "server/**/*", "package.json"],
+    "directories": { "output": "release" },
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg" },
+    "linux": { "target": "AppImage" }
+  }
+}
