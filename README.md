@@ -1,5 +1,3 @@
-# aetherpulse
-
 # AetherPulse — Intelligent AI Agent
 
 A local-first customer-support operations app built around one rule: **when the evidence is missing, contradictory, or risky, the agent stops and hands the case to a person.** It includes a React dashboard, persisted SQLite orders and cases, grounded chat, optional local Ollama inference, a secure Electron shell, and a failure-safe demo.
